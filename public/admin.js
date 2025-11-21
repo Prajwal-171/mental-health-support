@@ -39,6 +39,14 @@
       opNote.value = '';
       loadSession(id);
     };
+
+    // join session room via socket
+    try{
+      const token = getToken();
+      if (window.mcs_socket && token){
+        window.mcs_socket.emit('admin-join', id);
+      }
+    }catch(e){ console.error(e); }
   }
 
   function showDashboard(){ loginArea.style.display='none'; dashboard.style.display='block'; fetchSessions(); }
@@ -57,4 +65,15 @@
 
   // Auto-login if token exists
   if (getToken()){ showDashboard(); }
+  // connect socket with auth token
+  try{
+    const token = getToken();
+    window.mcs_socket = io({ auth: { token } });
+    window.mcs_socket.on('message', (msg) => {
+      // refresh messages area if currently viewing that session
+      const cur = document.querySelector('.session-item button[data-id].active');
+      // simple approach: reload sessions and messages
+      fetchSessions();
+    });
+  }catch(e){ console.warn('socket connect failed', e); }
 })();
