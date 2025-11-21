@@ -1,0 +1,14 @@
+{
+  "name": "mental-health-support",
+  "version": "1.0.0",
+  "description": "Minimal full-stack prototype for a mental health support landing page",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "better-sqlite3": "^8.1.0",
+    "uuid": "^9.0.0"
+  }
+}

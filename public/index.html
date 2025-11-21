@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MindCare Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <!-- simple logo -->
+          <svg class="logo" width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <circle cx="12" cy="12" r="10" fill="#FFD1DC" />
+            <path d="M8 12c1-3 4-5 6-5" stroke="#6C63FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">MindCare Support</span>
+        </div>
+        <nav class="nav">
+          <a href="index.html">Home</a>
+          <a href="#about">About</a>
+          <a href="services.html">Services</a>
+          <a class="cta" href="#chat">Chat Now</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="star">✨</div>
+          <h1>Your Mental Health Matters</h1>
+          <p class="lead">Professional, confidential support available 24/7. You're not alone in this journey.</p>
+          <a class="btn" id="start-chat" href="#chat">Start a Conversation</a>
+        </div>
+      </section>
+
+      <section id="about" class="about-section">
+        <div class="container">
+          <h2>About Our Support</h2>
+          <div class="about-card">
+            <p>We provide compassionate, professional mental health support in a safe and confidential environment. Our mission is to make mental health care accessible to everyone who needs it, removing barriers and reducing stigma.</p>
+
+            <p>Whether you're dealing with anxiety, stress, relationship issues, or just need someone to talk to, our support team is here to listen without judgment. Every conversation is private, and you're in control of what you share.</p>
+
+            <p>Remember: Seeking support is a sign of strength, not weakness. Taking care of your mental health is just as important as taking care of your physical health.</p>
+          </div>
+        </div>
+      </section>
+      <section id="chat" class="chat-section">
+        <div class="container">
+          <h2 class="chat-title">Start a Conversation</h2>
+
+          <div class="chat-panel">
+            <div class="chat-header">
+              <div>
+                <h3>Support Chat</h3>
+                <div class="chat-sub">All conversations are confidential and secure</div>
+              </div>
+            </div>
+
+            <div class="chat-body" id="chat-body">
+              <!-- messages will render here -->
+            </div>
+
+            <div class="chat-topics" id="chat-topics">
+              <button class="topic active">General</button>
+              <button class="topic">Anxiety</button>
+              <button class="topic">Stress</button>
+              <button class="topic">Mood</button>
+              <button class="topic">Sleep</button>
+              <button class="topic">Relationships</button>
+            </div>
+
+            <form id="chat-form" class="chat-form">
+              <input id="chat-input" placeholder="Type your message..." autocomplete="off" />
+              <button type="submit" class="send-btn">Send →</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="support">
+        <div class="container">
+          <h2>How We Support You</h2>
+          <p class="muted">We provide compassionate, non-judgmental listening, helpful resources, and options for escalation when needed.</p>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">© MindCare Support</div>
+    </footer>
+
+    <script>
+      // small UX: scroll to chat anchor
+      document.getElementById('start-chat').addEventListener('click', (e) => {
+        // In the prototype we just prevent default and show an alert
+        e.preventDefault();
+        alert('This is a prototype. A chat window or operator handoff would open here.');
+      });
+    </script>
+    <script src="/chat.js"></script>
+  </body>
+</html>
